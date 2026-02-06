@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hariharan A | Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --primary-color: #38bdf8;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --gradient-main: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        /* Background & Theme Base */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            background-image:
+                linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .gear-bg {
+            position: fixed;
+            z-index: -1;
+            color: rgba(56, 189, 248, 0.03);
+            pointer-events: none;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .gear-1 {
+            top: 10%;
+            left: -50px;
+            font-size: 200px;
+        }
+
+        .gear-2 {
+            bottom: 10%;
+            right: -50px;
+            font-size: 300px;
+            animation-duration: 40s;
+            animation-direction: reverse;
+        }
+
+        .gear-3 {
+            top: 40%;
+            right: 10%;
+            font-size: 150px;
+            animation-duration: 15s;
+        }
+
+        /* Energy Pulses (Combustion/Fission Glows) */
+        .energy-pulse {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+            animation: movePulse 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes movePulse {
+            0% {
+                transform: translate(-10%, -10%);
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translate(110%, 110%);
+                opacity: 0.6;
+            }
+        }
+
+        .pulse-amber {
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.05) 0%, transparent 70%);
+            animation-delay: -5s;
+            animation-duration: 20s;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-main);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Utility */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-main);
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--gradient-main);
+            color: white;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.5);
+        }
+
+        /* Header / Hero */
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.05) 0%, transparent 40%);
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+            gap: 3rem;
+            width: 100%;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 650px;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero-text h2 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .hero-btn-wrapper {
+            animation: fadeInUp 1s ease-out 0.9s backwards;
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-start;
+        }
+
+        .profile-img-container {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            margin-right: 80px;
+            /* Shifted slightly to the left from the right edge */
+            flex-shrink: 0;
+            animation: fadeInDown 1s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--bg-color);
+            z-index: 10;
+        }
+
+        /* The Artistic Fission Halo */
+        .profile-img-container::before,
+        .profile-img-container::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            inset: -30px;
+            background: conic-gradient(from 0deg,
+                    transparent 0%,
+                    var(--primary-color) 25%,
+                    #22c55e 50%,
+                    #fbbf24 75%,
+                    transparent 100%);
+            animation: fissionOrbit 4s linear infinite;
+            filter: blur(15px);
+            opacity: 0.8;
+            z-index: -1;
+        }
+
+        .profile-img-container::after {
+            animation: fissionOrbit 6s linear infinite reverse;
+            filter: blur(30px);
+            inset: -45px;
+            opacity: 0.4;
+            background: conic-gradient(from 180deg,
+                    transparent 0%,
+                    #ef4444 30%,
+                    var(--primary-color) 60%,
+                    transparent 100%);
+        }
+
+        /* Subatomic Sparks Layer */
+        .fission-sparks {
+            position: absolute;
+            inset: -55px;
+            border-radius: 50%;
+            border: 2px dashed rgba(56, 189, 248, 0.3);
+            animation: rotateSparks 10s linear infinite;
+            pointer-events: none;
+        }
+
+        .fission-sparks::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 0%, white 2px, transparent 4px);
+            box-shadow:
+                0 0 10px var(--primary-color),
+                110px 40px 0 #fbbf24,
+                -70px 100px 0 #22c55e,
+                80px 130px 0 #ef4444;
+            animation: fissionPulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes fissionOrbit {
+            from {
+                transform: rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(180deg) scale(1.04);
+            }
+
+            to {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        @keyframes rotateSparks {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(-360deg);
+            }
+        }
+
+        @keyframes fissionPulse {
+            from {
+                opacity: 0.4;
+                filter: brightness(1) blur(0px);
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                filter: brightness(1.8) blur(1px);
+                transform: scale(1.05);
+            }
+        }
+
+        .profile-img {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            position: relative;
+            z-index: 2;
+            border: 6px solid var(--bg-color);
+            transition: transform 0.3s ease;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Skills Section */
+        #skills {
+            padding: 5rem 0;
+            background-color: var(--bg-color);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--surface-color);
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.2);
+        }
+
+        .skill-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Projects Section */
+        #projects {
+            padding: 5rem 0;
+            background-color: #162033;
+            /* Slightly lighter than bg */
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .project-card {
+            background: var(--bg-color);
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid #22c55e;
+            /* Green border as requested */
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.2);
+            /* Green glow */
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px -10px rgba(34, 197, 94, 0.4);
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #22c55e;
+            /* Matching green title */
+        }
+
+        .project-content p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typing Effect Cursor */
+        .typing-text {
+            border-right: 3px solid var(--primary-color);
+            padding-right: 5px;
+            animation: blink 0.75s step-end infinite;
+        }
+
+        @keyframes blink {
+
+            from,
+            to {
+                border-color: transparent
+            }
+
+            50% {
+                border-color: var(--primary-color)
+            }
+        }
+
+        /* Moving Background */
+        body {
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .project-tags span {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--primary-color);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            margin-right: 0.5rem;
+        }
+
+        /* Contact Section */
+        #contact {
+            padding: 5rem 0;
+            text-align: left;
+        }
+
+        #contact .section-title {
+            display: block;
+            text-align: left;
+            left: auto;
+            transform: none;
+            margin-left: 0;
+            width: 100%;
+        }
+
+        #contact .section-title::after {
+            left: 0;
+            transform: none;
+        }
+
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            text-align: left;
+            gap: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--surface-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover .contact-icon {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .contact-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-info p,
+        .contact-info a {
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Expressive + Skills Title Card */
+        #plus-skills {
+            padding: 8rem 0 4rem;
+            display: flex;
+            justify-content: center;
+            perspective: 1000px;
+            overflow: visible;
+        }
+
+        .skills-title-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(20px);
+            padding: 3.5rem 7rem;
+            border-radius: 25px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: antigravity 6s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            overflow: visible;
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.1);
+        }
+
+        /* Cinematic Cyan/Blue Glow Frame */
+        .skills-title-card::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 28px;
+            background: linear-gradient(45deg, transparent 30%, var(--primary-color) 50%, transparent 70%);
+            background-size: 200% 200%;
+            animation: neonEdge 4s linear infinite;
+            z-index: -1;
+            opacity: 0.6;
+            filter: blur(2px);
+        }
+
+        .skills-title-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 25px;
+            background: rgba(15, 23, 42, 0.8);
+            z-index: -1;
+        }
+
+        @keyframes frameSpin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .skills-title-card h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: 10px;
+            color: #fff;
+            margin: 0;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px var(--primary-color);
+            z-index: 1;
+        }
+
+        /* Orbiting Ornaments */
+        .ornament {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+        }
+
+        /* Ornament 1: Writing (Pen) */
+        .orn-writing {
+            top: -25px;
+            left: 20%;
+            animation: orbitWriting 8s ease-in-out infinite;
+            color: var(--primary-color);
+        }
+
+        .ink-trail {
+            position: absolute;
+            width: 20px;
+            height: 2px;
+            background: var(--primary-color);
+            border-radius: 2px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes orbitWriting {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+
+            50% {
+                transform: translateY(-15px) translateX(10px);
+            }
+        }
+
+        /* Ornament 2: Singing (Mike) */
+        .orn-singing {
+            bottom: -25px;
+            right: 25%;
+            animation: orbitSinging 10s ease-in-out infinite reverse;
+            color: #a855f7;
+            /* Purple */
+            border-color: rgba(168, 85, 247, 0.3);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+        }
+
+        .sound-wave {
+            position: absolute;
+            inset: -5px;
+            border: 2px solid #a855f7;
+            border-radius: 50%;
+            animation: wavePulse 2s ease-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes wavePulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: scale(1.8);
+                opacity: 0;
+            }
+        }
+
+        /* Ornament 3: Boxing (Gloves) */
+        .orn-boxing {
+            top: 20%;
+            right: -25px;
+            animation: orbitBoxing 7s ease-in-out infinite;
+            color: #ef4444;
+            /* Red */
+            border-color: rgba(239, 68, 68, 0.3);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .impact-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid #ef4444;
+            border-radius: 50%;
+            animation: impactAnim 1.5s cubic-bezier(0.1, 0.7, 1.0, 0.1) infinite;
+            opacity: 0;
+        }
+
+        @keyframes impactAnim {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.8;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(2.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes antigravity {
+
+            0%,
+            100% {
+                transform: translateY(0) rotateX(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotateX(5deg);
+            }
+        }
+
+        @keyframes neonEdge {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            100% {
+                background-position: 200% 50%;
+            }
+        }
+
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* AI Chatbot Widget */
+        .chat-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: var(--gradient-main);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
+            z-index: 2000;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: pulseFloat 3s ease-in-out infinite;
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 15px 35px rgba(56, 189, 248, 0.6);
+        }
+
+        @keyframes pulseFloat {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-15px) scale(1.05);
+            }
+
+            100% {
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 380px;
+            height: 550px;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(25px);
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(56, 189, 248, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 2000;
+            transform: scale(0);
+            transform-origin: bottom right;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .chat-window.active {
+            transform: scale(1);
+        }
+
+        .chat-header {
+            background: var(--gradient-main);
+            padding: 1.25rem;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.25rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        .msg {
+            max-width: 85%;
+            padding: 0.75rem 1rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .msg.bot {
+            align-self: flex-start;
+            background: rgba(51, 65, 85, 0.8);
+            color: white;
+            border-bottom-left-radius: 2px;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .msg.user {
+            align-self: flex-end;
+            background: var(--gradient-main);
+            color: white;
+            border-bottom-right-radius: 2px;
+            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 8px 12px;
+            background: rgba(51, 65, 85, 0.8);
+            border-radius: 12px;
+            width: fit-content;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            animation: dotWave 1.2s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes dotWave {
+
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+            }
+
+            30% {
+                transform: translateY(-4px);
+            }
+        }
+
+        .chat-input {
+            padding: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            background: var(--surface-color);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-input input {
+            flex: 1;
+            background: #334155;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: 25px;
+            color: white;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .chat-input button {
+            background: var(--gradient-main);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-input button:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 480px) {
+            .chat-window {
+                width: calc(100% - 40px);
+                right: 20px;
+                bottom: 100px;
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div class="energy-pulse"></div>
+    <div class="energy-pulse pulse-amber"></div>
+    <i class="fas fa-cog gear-bg gear-1"></i>
+    <i class="fas fa-cog gear-bg gear-2"></i>
+    <i class="fas fa-cog gear-bg gear-3"></i>
+
+    <!-- Hero Section -->
+    <header id="home">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>Hariharan A</h1>
+                <h2>Mechanical Engineering Graduate</h2>
+                <p>Design Developer | Innovator | Problem Solver</p>
+                <div class="hero-btn-wrapper">
+                    <a href="#projects" class="btn">View My Work</a>
+                    <a href="#" class="btn btn-outline"><i class="fas fa-download"></i> Bio-Data</a>
+                </div>
+            </div>
+            <div class="profile-img-container">
+                <div class="fission-sparks"></div>
+                <img src="profile.jpg" alt="Hariharan A Profile" class="profile-img">
+            </div>
+        </div>
+    </header>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <i class="fas fa-cube"></i>
+                    <h3>SolidWorks</h3>
+                    <p>3D Modeling, Assembly, Simulation</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-drafting-compass"></i>
+                    <h3>AutoCAD</h3>
+                    <p>2D Drafting, Layout Design, Technical Drawing</p>
+                </div>
+                <!-- Additional skills placeholders ensuring even grid if needed -->
+                <div class="skill-card">
+                    <i class="fas fa-pencil-ruler"></i>
+                    <h3>Design Strategy</h3>
+                    <p>Product Development, Prototyping</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Engineering</h3>
+                    <p>Mechanical Systems, Analysis</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="experience-grid">
+                <!-- Experience 1: Spring Time Enterprises -->
+                <div class="experience-card card-industrial">
+                    <div class="heat-shimmer"></div>
+                    <div class="exp-icon-wrapper">
+                        <div class="icon-bg-anim">
+                            <span class="spark" style="--tx: 20px; --ty: -30px; animation-delay: 0.1s;"></span>
+                            <span class="spark" style="--tx: -20px; --ty: -40px; animation-delay: 0.5s;"></span>
+                            <span class="spark" style="--tx: 30px; --ty: -20px; animation-delay: 0.8s;"></span>
+                            <span class="spark" style="--tx: -15px; --ty: -50px; animation-delay: 1.2s;"></span>
+                        </div>
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <div class="exp-content">
+                        <span class="company">Spring Time Enterprises</span>
+                        <h3>Mechanical Intern</h3>
+                        <span class="year">2024 | 1 Month</span>
+                        <div class="learnings-list">
+                            <span class="learning-tag">Casting</span>
+                            <span class="learning-tag">Welding</span>
+                            <span class="learning-tag">Mechanical Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience 2: NLC Neyveli -->
+                <div class="experience-card card-energy">
+                    <div class="electric-pulse"></div>
+                    <div class="energy-line"></div>
+                    <div class="exp-icon-wrapper">
+                        <i class="fas fa-fan turbine-rotate"></i>
+                    </div>
+                    <div class="exp-content">
+                        <span class="company">NLC Neyveli</span>
+                        <h3>Power Plant Intern</h3>
+                        <span class="year">1 Month</span>
+                        <div class="learnings-list">
+                            <span class="learning-tag">Plant Layout</span>
+                            <span class="learning-tag">Operational Discipline</span>
+                            <span class="learning-tag">Professional Networking</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3>Contact Less Braking System</h3>
+                        <p>Designed and analyzed an innovative non-friction braking mechansim using Eddy Current
+                            principles. This system drastically reduces wear and tear, maintenance costs, and
+                            particulate emissions while ensuring reliable deceleration through magnetic resistance.</p>
+                        <div class="project-tags">
+                            <span>SolidWorks</span>
+                            <span>Analysis</span>
+                            <span>Innovation</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3>LED Snake Game</h3>
+                        <p>Developed an interactive LED Snake Game using an Arduino board and IoT setup. This project
+                            integrates hardware and software to create a classic gaming experience with real-time
+                            control
+                            and visual feedback on an LED matrix.</p>
+                        <div class="project-tags">
+                            <span>Arduino</span>
+                            <span>IoT</span>
+                            <span>Electronics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-wrapper">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h4>Email</h4>
+                        <a href="mailto:3hariatclass@gmail.com">3hariatclass@gmail.com</a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h4>Phone</h4>
+                        <a href="tel:+917019363997">+91 7019363997</a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-linkedin-in"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h4>LinkedIn</h4>
+                        <a href="https://www.linkedin.com/in/hariharan-a-b299a12a1?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                            target="_blank">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h4>Instagram</h4>
+                        <a href="https://www.instagram.com/varigal_varaibavan?igsh=MTBnemI4c2NweGR4dQ=="
+                            target="_blank">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h4>Location</h4>
+                        <p>Villupuram, Gingee</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Hariharan A. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot Widget -->
+    <div class="chat-toggle" id="chatToggle" title="Talk to AI">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <span><i class="fas fa-rocket"></i> Antigravity AI</span>
+            <i class="fas fa-times" id="closeChat" style="cursor: pointer;"></i>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="msg bot">Greetings! 🚀 I'm Antigravity, your cosmic guide to Hariharan's portfolio. Whether you
+                want to know about his engineering feats or just chat about the stars, I'm here for you! 😊</div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="userInput" placeholder="Type a message...">
+            <button id="sendMsg"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script>
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.skill-card, .project-card, #contact .container');
+
+        // Add reveal class initially
+        revealElements.forEach(el => el.classList.add('reveal'));
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Typing Effect
+        const typingElement = document.querySelector('.hero-content p');
+        const textToType = "Design Developer | Innovator | Problem Solver";
+        typingElement.textContent = "";
+        typingElement.classList.add('typing-text');
+
+        let charIndex = 0;
+        function typeText() {
+            if (charIndex < textToType.length) {
+                typingElement.textContent += textToType.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeText, 50); // Typing speed
+            } else {
+                // Remove cursor after typing
+                setTimeout(() => typingElement.style.borderRight = 'none', 1000);
+            }
+        }
+
+        // Start typing after initial animations
+        setTimeout(typeText, 1500);
+
+        // Chatbot Logic
+        const chatToggle = document.getElementById('chatToggle');
+        const chatWindow = document.getElementById('chatWindow');
+        const closeChat = document.getElementById('closeChat');
+        const sendBtn = document.getElementById('sendMsg');
+        const userInput = document.getElementById('userInput');
+        const chatMessages = document.getElementById('chatMessages');
+
+        chatToggle.onclick = () => chatWindow.classList.toggle('active');
+        closeChat.onclick = () => chatWindow.classList.remove('active');
+
+        function addMessage(text, sender) {
+            const msg = document.createElement('div');
+            msg.className = `msg ${sender}`;
+            msg.textContent = text;
+            chatMessages.appendChild(msg);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return msg;
+        }
+
+        function showTypingIndicator() {
+            const indicator = document.createElement('div');
+            indicator.className = 'typing-indicator';
+            indicator.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+            chatMessages.appendChild(indicator);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return indicator;
+        }
+
+        const portfolioKnowledge = {
+            skills: "Hariharan is a master of SolidWorks and AutoCAD, specializing in 3D modeling, assembly, and 2D drafting. He's also sharp in design strategy and mechanical system analysis! 🛠️",
+            projects: "He's got some stellar work! The 'Contact Less Braking System' uses Eddy Current principles to reduce wear, and his 'LED Snake Game' is a cool Arduino IoT mashup. 🐍✨",
+            experience: "He's interned at Spring Time Enterprises (industrial techniques like casting & welding) and NLC Neyveli (power plant operations). A real-world innovator! 🏭",
+            contact: "You can reach orbit with him at 3hariatclass@gmail.com or call +91 7019363997. He's based in Villupuram, Gingee! 📍",
+            about: "Antigravity is my theme! 🚀 Hariharan is a Mechanical Engineering graduate who loves merging design with innovation. Check out his projects below!"
+        };
+
+        function getAntigravityResponse(input) {
+            const val = input.toLowerCase();
+
+            // Portfolio triggers
+            if (val.includes('skill') || val.includes('know') || val.includes('do')) return portfolioKnowledge.skills;
+            if (val.includes('project') || val.includes('work') || val.includes('made')) return portfolioKnowledge.projects;
+            if (val.includes('contact') || val.includes('hire') || val.includes('email') || val.includes('reach') || val.includes('phone')) return portfolioKnowledge.contact;
+            if (val.includes('experience') || val.includes('intern') || val.includes('nlc') || val.includes('spring')) return portfolioKnowledge.experience;
+            if (val.includes('who is') || val.includes('hariharan') || val.includes('about')) return portfolioKnowledge.about;
+            if (val.includes('snake') || val.includes('led') || val.includes('arduino')) return "The LED Snake Game is a masterpiece of IoT! 🐍 It uses an Arduino board to bring a classic game to life on an LED matrix.";
+            if (val.includes('braking') || val.includes('contactless')) return "His Contact Less Braking System is revolutionary! 🛑 It uses magnetic resistance (Eddy Currents) for reliable, low-maintenance deceleration.";
+
+            // General chat triggers
+            if (val.includes('hello') || val.includes('hi') || val.includes('hey')) return "Hello! 🚀 Ready for a cosmic tour of this portfolio? What's on your mind? 😊";
+            if (val.includes('how are you') || val.includes('how\'s it going')) return "I'm going cosmic! 🌌 Processing data at light speed and feeling great. How are you doing today? 😊";
+            if (val.includes('joke')) return "Why did the mechanical engineer cross the road? Because he designed a more efficient bridge! 🌉 (I'm still working on my humor circuits... 🤖)";
+            if (val.includes('who are you') || val.includes('what are you')) return "I'm Antigravity, Hariharan's friendly AI companion! 🚀 I'm here to help you explore his work and have a bit of fun along the way.";
+
+            return "Could you clarify? 😊 I'm specialized in Hariharan's projects and skills, but I'm always up for a friendly chat! 🌌";
+        }
+
+        function handleSend() {
+            const text = userInput.value.trim();
+            if (!text) return;
+            addMessage(text, 'user');
+            userInput.value = '';
+
+            const indicator = showTypingIndicator();
+
+            // Simulate AI thinking and "typing"
+            setTimeout(() => {
+                indicator.remove();
+                const response = getAntigravityResponse(text);
+                addMessage(response, 'bot');
+            }, 1000 + Math.random() * 1000); // Random delay for realism
+        }
+
+        sendBtn.onclick = handleSend;
+        userInput.onkeypress = (e) => { if (e.key === 'Enter') handleSend(); };
+
+        // --- Live Background Logic (Fission Particles) ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null };
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            for (let i = 0; i < 80; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = (Math.random() - 0.5) * 1.5;
+                this.speedY = (Math.random() - 0.5) * 1.5;
+                this.color = Math.random() > 0.8 ? '#fbbf24' : '#38bdf8'; // Cyan or Amber
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+
+                // React to mouse (Fission-like dispersion)
+                const dx = mouse.x - this.x;
+                const dy = mouse.y - this.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 150) {
+                    this.x -= dx / 15;
+                    this.y -= dy / 15;
+                }
+            }
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+        animate();
+    </script>
+</body>
+
+</html>
